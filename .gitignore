@@ -1,0 +1,12 @@
+# build artifacts
+/bin/
+/build/
+*.o
+*.d
+
+# excluded: contains personal name / company exam material
+系统工程师笔试题-*.pdf
+
+# editor / os
+.DS_Store
+*.swp

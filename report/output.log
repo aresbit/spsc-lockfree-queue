@@ -1,0 +1,125 @@
+==== SPSC bench (spsc::Ring) ====
+Env size       : 152 B
+Ring capacity  : 1024
+Producer / Cons: cpu 9 / 11
+
+TSC freq       : 2999993961 Hz (3.00 GHz)
+rdtsc overhead : 20 cyc (6.7 ns)
+
+=== Scenario S: single-thread micro ===
+  [push]
+    samples : 4096
+    min     : 2 ns
+    p50     : 3 ns   <-- median
+    p90     : 4 ns
+    p95     : 6 ns
+    p99     : 9 ns
+    p99.9   : 15 ns
+    max     : 770 ns
+    mean    : 3 ns
+
+  [pop]
+    samples : 4096
+    min     : 0 ns
+    p50     : 0 ns   <-- median
+    p90     : 1 ns
+    p95     : 1 ns
+    p99     : 2 ns
+    p99.9   : 2 ns
+    max     : 2 ns
+    mean    : 0 ns
+
+  [push+pop]
+    samples : 4096
+    min     : 9 ns
+    p50     : 11 ns   <-- median
+    p90     : 12 ns
+    p95     : 13 ns
+    p99     : 17 ns
+    p99.9   : 23 ns
+    max     : 778 ns
+    mean    : 11 ns
+
+=== Scenario P: cross-core ping-pong ===
+  [ping-pong]
+    samples : 4096
+    min     : 11 ns
+    p50     : 81 ns   <-- median
+    p90     : 142 ns
+    p95     : 163 ns
+    p99     : 201 ns
+    p99.9   : 917 ns
+    max     : 1439 ns
+    mean    : 95 ns
+
+=== Scenario A: 1 msg / 500ms ===
+  [Scenario A: 1 msg / 500ms]
+    samples : 599
+    min     : 69 ns
+    p50     : 214 ns   <-- median
+    p90     : 10437748 ns
+    p95     : 11702095 ns
+    p99     : 12755464 ns
+    p99.9   : 12966682 ns
+    max     : 12966682 ns
+    mean    : 3241055 ns
+
+  checksum: 0x54ec0e4652821b24
+
+=== Scenario B: 2 msgs / 500ms ===
+  [Scenario B: 2 msgs / 500ms]
+    samples : 599
+    min     : 62 ns
+    p50     : 19545 ns   <-- median
+    p90     : 10331927 ns
+    p95     : 11702155 ns
+    p99     : 12754948 ns
+    p99.9   : 12913810 ns
+    max     : 12913810 ns
+    mean    : 3229021 ns
+
+  checksum: 0x54ec0e4652821b24
+
+=== Scenario C: burst 600 (no gap) ===
+  [Scenario C: burst 600 (no gap)]
+    samples : 599
+    min     : 109 ns
+    p50     : 1554 ns   <-- median
+    p90     : 2266 ns
+    p95     : 2468 ns
+    p99     : 2639 ns
+    p99.9   : 2685 ns
+    max     : 2685 ns
+    mean    : 1434 ns
+
+  checksum: 0x54ec0e4652821b24
+
+=== Scenario D: 10-burst no gap ===
+  [Scenario D: 10-burst no gap]
+    samples : 599
+    min     : 129 ns
+    p50     : 1951 ns   <-- median
+    p90     : 3139 ns
+    p95     : 3282 ns
+    p99     : 3420 ns
+    p99.9   : 3458 ns
+    max     : 3458 ns
+    mean    : 1932 ns
+
+  checksum: 0x54ec0e4652821b24
+
+=== Scenario E: 1 msg / 100us ===
+  [Scenario E: 1 msg / 100us]
+    samples : 599
+    min     : 69 ns
+    p50     : 1770929 ns   <-- median
+    p90     : 10769690 ns
+    p95     : 11859325 ns
+    p99     : 12769273 ns
+    p99.9   : 12948603 ns
+    max     : 12948603 ns
+    mean    : 3738321 ns
+
+  checksum: 0x54ec0e4652821b24
+
+==== done ====
